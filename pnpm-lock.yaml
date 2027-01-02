@@ -77,6 +77,9 @@ importers:
       '@biomejs/biome':
         specifier: 'catalog:'
         version: 2.6.12
+      '@nutriva/auth':
+        specifier: workspace:*
+        version: link:packages/auth
       '@nutriva/backend':
         specifier: workspace:*
         version: link:packages/backend
@@ -92,6 +95,9 @@ importers:
       '@nutriva/domain':
         specifier: workspace:*
         version: link:packages/domain
+      '@nutriva/integrations':
+        specifier: workspace:*
+        version: link:packages/integrations
       '@nutriva/test-fixtures':
         specifier: workspace:*
         version: link:packages/test-fixtures

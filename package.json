@@ -26,11 +26,13 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
+    "@nutriva/auth": "workspace:*",
     "@nutriva/backend": "workspace:*",
     "@nutriva/config": "workspace:*",
     "@nutriva/contracts": "workspace:*",
     "@nutriva/db": "workspace:*",
     "@nutriva/domain": "workspace:*",
+    "@nutriva/integrations": "workspace:*",
     "@nutriva/test-fixtures": "workspace:*",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
