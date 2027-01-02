@@ -1,4 +1,5 @@
 import { requireActor, staffPermissions } from '@nutriva/auth';
+import { capabilitiesFor, isFictionalEmail } from '@nutriva/config';
 import type { coreEndpoints, SupplierDetail, SupplierOverview } from '@nutriva/contracts';
 import { suppliers } from '@nutriva/db';
 import {
@@ -103,7 +104,7 @@ async function loadSupplier(context: Context, supplierId: string): Promise<Suppl
 
 /** The demo holds no personal data, so it accepts only addresses that cannot belong to anyone. */
 export function requireFictionalEmail({ mode }: Context, email: string): void {
-  if (mode === 'demo' && !/@(?:[\w-]+\.)*example(?:\.com|\.org|\.net)?$/.test(email)) {
+  if (capabilitiesFor(mode).demoIdentity && !isFictionalEmail(email)) {
     throw new Problem('DEMO_CONTACT_REQUIRED', 'In the demo, use an address that ends in @example.com', {
       fieldErrors: { contactEmail: ['Use an address that ends in @example.com'] },
     });

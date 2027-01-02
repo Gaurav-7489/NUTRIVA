@@ -207,6 +207,8 @@ create table catalogue.product_claims (
 );
 
 create table catalogue.review_decisions (
+  -- The order in which they were made, even when two share a millisecond.
+  sequence bigint generated always as identity unique,
   id uuid primary key,
   revision_id uuid not null references catalogue.product_revisions (id),
   outcome text not null check (outcome in (
@@ -216,7 +218,7 @@ create table catalogue.review_decisions (
   decided_by uuid references identity.users (id),
   decided_at timestamptz not null
 );
-create index review_decisions_revision on catalogue.review_decisions (revision_id, decided_at);
+create index review_decisions_revision on catalogue.review_decisions (revision_id, sequence);
 call operations.make_append_only('catalogue.review_decisions');
 
 -- Search words for the published revision, folded by the same function that folds queries.
@@ -301,3 +303,31 @@ $$;
 create trigger starts_unapproved before insert on catalogue.product_revisions
   for each row when (new.status not in ('draft', 'submitted', 'in_review'))
   execute function catalogue.refuse_published_insert();
+
+-- A live product always shows its own published label. Checked when a transaction commits, because
+-- publishing and suspending change the label and the product one after the other.
+create function catalogue.check_live_label() returns trigger
+language plpgsql as $$
+declare
+  variant uuid;
+begin
+  if tg_table_name = 'product_variants' then
+    variant := new.id;
+  else
+    variant := new.variant_id;
+  end if;
+  if exists (
+    select 1 from catalogue.product_variants v
+    left join catalogue.product_revisions r on r.id = v.published_revision_id and r.variant_id = v.id
+    where v.id = variant and v.status = 'published' and r.status is distinct from 'published'
+  ) then
+    raise exception 'Variant % is live without a published label', variant using errcode = 'check_violation';
+  end if;
+  return null;
+end;
+$$;
+create constraint trigger live_label after insert or update on catalogue.product_variants
+  deferrable initially deferred for each row execute function catalogue.check_live_label();
+create constraint trigger live_label after update on catalogue.product_revisions
+  deferrable initially deferred for each row when (old.status is distinct from new.status)
+  execute function catalogue.check_live_label();

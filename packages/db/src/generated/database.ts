@@ -317,6 +317,7 @@ export interface CatalogueProductsTable {
 }
 
 export interface CatalogueReviewDecisionsTable {
+  sequence: GeneratedAlways<number>;
   id: string;
   revisionId: string;
   outcome: 'in_review' | 'correction_required' | 'rejected' | 'approved' | 'published' | 'suspended' | 'archived';
@@ -395,6 +396,7 @@ export interface CommerceInventoryReservationsTable {
 }
 
 export interface CommerceOrderEventsTable {
+  sequence: GeneratedAlways<number>;
   id: string;
   orderId: string;
   supplierOrderId: string | null;

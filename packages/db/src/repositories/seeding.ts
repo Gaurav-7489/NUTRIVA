@@ -3,7 +3,10 @@ import type { Database } from '../generated/database.ts';
 import type { Db } from '../store.ts';
 import { readEnvironment } from './operations.ts';
 
-/** What fixtures need on top of the other repositories. The running application uses none of it. */
+/**
+ * What fixtures need on top of the other repositories. It is a separate entry point, so a host that
+ * runs the real service never contains code that empties a database.
+ */
 
 export class NotADemoDatabaseError extends Error {
   override readonly name = 'NotADemoDatabaseError';

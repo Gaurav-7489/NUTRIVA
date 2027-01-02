@@ -6,7 +6,8 @@
   "description": "Canonical PostgreSQL migrations, generated types, repositories and database drivers.",
   "exports": {
     ".": "./src/index.ts",
-    "./embedded": "./src/embedded/index.ts"
+    "./embedded": "./src/embedded/index.ts",
+    "./seeding": "./src/repositories/seeding.ts"
   },
   "scripts": {
     "typecheck": "tsc --project tsconfig.json"

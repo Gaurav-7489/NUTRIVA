@@ -54,9 +54,10 @@ async function startProposal(context: Context, proposal: ProposalSeed): Promise<
   const { key, supplier, label, corrects, reading, mistake } = proposal;
   const labelId = proposalLabelId(proposal);
   const evidenceId = idOf.evidence(labelId);
-  await saveLabel(context.db, { id: evidenceId, labelId, supplier, label, at: context.now });
+  const supplierId = idOf.supplier(supplier);
+  await saveLabel(context.db, { id: evidenceId, labelId, supplierId, label, at: context.now });
   if (reading) {
-    const extractionJobId = await readLabel(context, idOf.supplier(supplier), evidenceId);
+    const extractionJobId = await readLabel(context, supplierId, evidenceId);
     return (await perform(context, 'createSubmission', { body: { extractionJobId } })).id;
   }
   if (!corrects) {

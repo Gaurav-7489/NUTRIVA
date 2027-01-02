@@ -1,4 +1,5 @@
-import { type Db, identity, seeding, sha256, stableId, suppliers } from '@nutriva/db';
+import { type Db, identity, sha256, stableId, suppliers } from '@nutriva/db';
+import * as seeding from '@nutriva/db/seeding';
 import { addDays, marketDate, type StorageClass } from '@nutriva/domain';
 import { INGREDIENTS, type IngredientKey } from '../catalogue/ingredients.ts';
 import { BRANDS, type BrandKey, CATEGORIES, REQUIRED_NUTRIENTS } from '../catalogue/reference.ts';

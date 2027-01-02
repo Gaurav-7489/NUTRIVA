@@ -208,8 +208,7 @@ async function withDetails(db: Db, rows: readonly BaseSupplierOrder[]) {
       .selectFrom('commerce.orderEvents')
       .selectAll()
       .where('supplierOrderId', 'in', ids)
-      .orderBy('occurredAt')
-      .orderBy('id')
+      .orderBy('sequence')
       .execute(),
     (event) => event.supplierOrderId,
   );

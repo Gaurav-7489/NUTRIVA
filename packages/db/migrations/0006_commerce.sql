@@ -138,6 +138,8 @@ create table commerce.shipments (
 );
 
 create table commerce.order_events (
+  -- The order in which things happened, even when two share a millisecond.
+  sequence bigint generated always as identity unique,
   id uuid primary key,
   order_id uuid not null references commerce.orders (id),
   supplier_order_id uuid references commerce.supplier_orders (id),
@@ -148,7 +150,7 @@ create table commerce.order_events (
   reason text,
   occurred_at timestamptz not null
 );
-create index order_events_order on commerce.order_events (order_id, occurred_at);
+create index order_events_order on commerce.order_events (order_id, sequence);
 call operations.make_append_only('commerce.order_events');
 
 create table commerce.payment_attempts (

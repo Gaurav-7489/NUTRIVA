@@ -478,8 +478,7 @@ export function listDecisions(db: Db, revisionId: string) {
     .selectFrom('catalogue.reviewDecisions')
     .selectAll()
     .where('revisionId', '=', revisionId)
-    .orderBy('decidedAt', 'desc')
-    .orderBy('id', 'desc')
+    .orderBy('sequence', 'desc')
     .execute();
 }
 

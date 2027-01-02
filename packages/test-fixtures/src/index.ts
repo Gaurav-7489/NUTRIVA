@@ -1,4 +1,5 @@
-import { type Db, seeding } from '@nutriva/db';
+import type { Db } from '@nutriva/db';
+import * as seeding from '@nutriva/db/seeding';
 import type { Providers } from '@nutriva/integrations';
 import { createSimulatedProviders } from '@nutriva/integrations/simulated';
 import { idOf } from './ids.ts';

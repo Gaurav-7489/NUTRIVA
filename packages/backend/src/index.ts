@@ -1,7 +1,7 @@
 export { type Context, contextFor, type Dependencies, type Handler, type HandlersOf } from './context.ts';
 export { coreHandlers } from './handlers.ts';
 export { type Api, createApi, mountEndpoints } from './http/api.ts';
-export { DEMO_TOKEN_PREFIX } from './http/session.ts';
+export { DEMO_TOKEN_PREFIX, resolveActor } from './http/session.ts';
 export { handleEvent } from './jobs/reactions.ts';
 export { createJobRunner, type JobRunner } from './jobs/runner.ts';
 export { claimGuestCart } from './modules/cart.ts';

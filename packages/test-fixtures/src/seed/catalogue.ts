@@ -1,12 +1,13 @@
 import type { SubmissionContent } from '@nutriva/contracts';
-import { type Db, offers, seeding, sha256, submissions } from '@nutriva/db';
+import { type Db, offers, sha256, submissions } from '@nutriva/db';
+import * as seeding from '@nutriva/db/seeding';
 import { NUTRIENTS, type Nutrient, normaliseText, searchDocument } from '@nutriva/domain';
 import { type LabelContent, renderLabelImage, sampleLabelKey } from '@nutriva/integrations/simulated';
 import { INGREDIENTS } from '../catalogue/ingredients.ts';
 import { BRANDS, CATEGORIES } from '../catalogue/reference.ts';
 import { LIVE_VARIANTS, type VariantFixture } from '../catalogue/variants.ts';
 import { idOf } from '../ids.ts';
-import { SUPPLIERS, type SupplierKey } from '../suppliers.ts';
+import { SUPPLIERS } from '../suppliers.ts';
 import { originalLabel, originalLabelId } from './labels.ts';
 import { hoursBefore } from './play.ts';
 import { confirmedAt } from './reference.ts';
@@ -17,12 +18,12 @@ const PRICED_HOURS_AGO = 24 * 60;
 /** Keeps a fictional label as a supplier's evidence. The image is drawn again whenever it is read. */
 export async function saveLabel(
   db: Db,
-  evidence: { id: string; labelId: string; supplier: SupplierKey; label: LabelContent; at: Date },
+  evidence: { id: string; labelId: string; supplierId: string; label: LabelContent; at: Date },
 ): Promise<void> {
   const image = new TextEncoder().encode(renderLabelImage(evidence.label));
   await submissions.createEvidence(db, {
     id: evidence.id,
-    supplierId: idOf.supplier(evidence.supplier),
+    supplierId: evidence.supplierId,
     kind: 'nutrition_label',
     fileName: `${evidence.labelId}.svg`,
     mediaType: 'image/svg+xml',
@@ -116,7 +117,7 @@ async function publishVariant(db: Db, variant: VariantFixture, now: Date): Promi
     },
     now,
   );
-  await saveLabel(db, { id: evidenceId, labelId, supplier, label, at: now });
+  await saveLabel(db, { id: evidenceId, labelId, supplierId: idOf.supplier(supplier), label, at: now });
   await submissions.createRevision(db, {
     id: revisionId,
     variantId,
