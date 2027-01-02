@@ -1,0 +1,41 @@
+{
+  "name": "nutriva",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "NUTRIVA (working name): multi-brand protein food marketplace. Demo foundation, simulated data only.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "build": "pnpm --recursive --if-present build",
+    "start": "node scripts/dev.ts --built",
+    "typecheck": "pnpm --recursive --parallel --if-present typecheck",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "node scripts/check.ts",
+    "demo:seed": "node scripts/demo.ts seed",
+    "demo:reset": "node scripts/demo.ts reset",
+    "generate": "pnpm generate:db && pnpm generate:api",
+    "generate:db": "node scripts/generate-db-types.ts",
+    "generate:api": "node scripts/generate-api-docs.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "@nutriva/backend": "workspace:*",
+    "@nutriva/config": "workspace:*",
+    "@nutriva/contracts": "workspace:*",
+    "@nutriva/db": "workspace:*",
+    "@nutriva/domain": "workspace:*",
+    "@nutriva/test-fixtures": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "esbuild": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

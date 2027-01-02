@@ -1,0 +1,20 @@
+{
+  "name": "@nutriva/integrations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Provider ports. Simulated implementations live behind a separate entry point.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./simulated": "./src/simulated/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@nutriva/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

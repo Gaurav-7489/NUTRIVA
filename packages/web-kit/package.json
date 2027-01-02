@@ -1,0 +1,40 @@
+{
+  "name": "@nutriva/web-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Next.js glue shared by the three web apps: sessions, API access, locale routing, demo shell.",
+  "exports": {
+    "./client": "./src/client/index.ts",
+    "./config": "./src/next-config.ts",
+    "./proxy": "./src/proxy.ts",
+    "./server": "./src/server/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@nutriva/auth": "workspace:*",
+    "@nutriva/config": "workspace:*",
+    "@nutriva/contracts": "workspace:*",
+    "@nutriva/design-tokens": "workspace:*",
+    "@nutriva/domain": "workspace:*",
+    "@nutriva/i18n": "workspace:*",
+    "@nutriva/ui": "workspace:*",
+    "server-only": "0.0.1"
+  },
+  "peerDependencies": {
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:"
+  }
+}

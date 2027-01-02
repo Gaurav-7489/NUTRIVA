@@ -1,0 +1,28 @@
+{
+  "name": "@nutriva/mock-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Development-only API with a persistent embedded database and simulated providers.",
+  "scripts": {
+    "dev": "node src/main.ts",
+    "start": "node src/main.ts",
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@hono/node-server": "catalog:",
+    "@nutriva/auth": "workspace:*",
+    "@nutriva/backend": "workspace:*",
+    "@nutriva/config": "workspace:*",
+    "@nutriva/contracts": "workspace:*",
+    "@nutriva/db": "workspace:*",
+    "@nutriva/domain": "workspace:*",
+    "@nutriva/integrations": "workspace:*",
+    "@nutriva/test-fixtures": "workspace:*",
+    "hono": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

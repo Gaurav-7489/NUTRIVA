@@ -1,0 +1,25 @@
+{
+  "name": "@nutriva/test-fixtures",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic fictional data for the demo and for tests. Never imported by production hosts.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@nutriva/auth": "workspace:*",
+    "@nutriva/backend": "workspace:*",
+    "@nutriva/contracts": "workspace:*",
+    "@nutriva/db": "workspace:*",
+    "@nutriva/domain": "workspace:*",
+    "@nutriva/integrations": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

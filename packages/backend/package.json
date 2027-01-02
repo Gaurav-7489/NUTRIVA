@@ -1,0 +1,27 @@
+{
+  "name": "@nutriva/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The modular commerce backend: use cases, HTTP binding and job runner. Hosted by apps/api, apps/worker and apps/mock-api.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@nutriva/auth": "workspace:*",
+    "@nutriva/config": "workspace:*",
+    "@nutriva/contracts": "workspace:*",
+    "@nutriva/db": "workspace:*",
+    "@nutriva/domain": "workspace:*",
+    "@nutriva/integrations": "workspace:*",
+    "hono": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

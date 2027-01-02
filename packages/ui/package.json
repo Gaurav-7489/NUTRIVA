@@ -1,0 +1,26 @@
+{
+  "name": "@nutriva/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Accessible shared primitives. Provisional until the Stage 02 design system.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@nutriva/domain": "workspace:*",
+    "@nutriva/i18n": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "typescript": "catalog:"
+  }
+}

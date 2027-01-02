@@ -1,0 +1,20 @@
+{
+  "name": "@nutriva/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Environment schema, mode guards and runtime policies.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@nutriva/domain": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

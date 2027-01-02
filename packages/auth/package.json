@@ -1,0 +1,19 @@
+{
+  "name": "@nutriva/auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Actors, roles and the permission matrix. Pure policy checks.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@nutriva/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

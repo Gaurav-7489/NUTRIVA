@@ -1,0 +1,23 @@
+{
+  "name": "@nutriva/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Canonical PostgreSQL migrations, generated types, repositories and database drivers.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./embedded": "./src/embedded/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "catalog:",
+    "@nutriva/domain": "workspace:*",
+    "kysely": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

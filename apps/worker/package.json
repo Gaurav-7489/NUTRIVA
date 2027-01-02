@@ -1,0 +1,21 @@
+{
+  "name": "@nutriva/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Background job host: outbox delivery, extraction, supplier sync.",
+  "scripts": {
+    "build": "node ../../scripts/build-server.ts worker",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@nutriva/backend": "workspace:*",
+    "@nutriva/config": "workspace:*",
+    "@nutriva/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@nutriva/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Provisional semantic tokens. The visual identity is decided in Stage 02.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./fonts.css": "./src/fonts.css"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "catalog:",
+    "@fontsource/ibm-plex-sans": "catalog:",
+    "@fontsource/ibm-plex-sans-arabic": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

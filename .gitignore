@@ -1,0 +1,25 @@
+# dependencies and builds
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# local state
+.data/
+.env
+.env.*
+!.env.example
+*.log
+
+# test output
+coverage/
+test-results/
+playwright-report/
+
+# Confidential planning material. This repository is public: see docs/DECISIONS.md, D-001.
+docs/private/
+docs/PRODUCT_SPEC.md
+*.pdf
+
+.DS_Store
