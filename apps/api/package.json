@@ -14,8 +14,7 @@
     "@nutriva/backend": "workspace:*",
     "@nutriva/config": "workspace:*",
     "@nutriva/contracts": "workspace:*",
-    "@nutriva/domain": "workspace:*",
-    "hono": "catalog:"
+    "@nutriva/domain": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",

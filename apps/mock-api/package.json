@@ -17,9 +17,7 @@
     "@nutriva/contracts": "workspace:*",
     "@nutriva/db": "workspace:*",
     "@nutriva/domain": "workspace:*",
-    "@nutriva/integrations": "workspace:*",
-    "@nutriva/test-fixtures": "workspace:*",
-    "hono": "catalog:"
+    "@nutriva/test-fixtures": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",

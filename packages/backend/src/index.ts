@@ -7,4 +7,5 @@ export { createJobRunner, type JobRunner } from './jobs/runner.ts';
 export { claimGuestCart } from './modules/cart.ts';
 export { presentIdentity } from './modules/workspace.ts';
 export { found, invalidField, notFound, Problem } from './problem.ts';
+export { type Provisioning, provision } from './provisioning.ts';
 export { audit, emit } from './record.ts';

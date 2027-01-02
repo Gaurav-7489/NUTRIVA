@@ -21,8 +21,7 @@ type Variables = { Variables: { requestId: string } };
 export type Api = Hono<Variables>;
 
 /** An application that answers every request, even an unknown one, in the documented envelope. */
-export function createApi(dependencies: Dependencies): Api {
-  const { mode, reportError } = dependencies;
+export function createApi({ mode, reportError }: Pick<Dependencies, 'mode' | 'reportError'>): Api {
   const app: Api = new Hono();
 
   app.use(async (http, next) => {

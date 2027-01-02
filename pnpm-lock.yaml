@@ -186,9 +186,6 @@ importers:
       '@nutriva/domain':
         specifier: workspace:*
         version: link:../../packages/domain
-      hono:
-        specifier: 'catalog:'
-        version: 5.0.8
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -220,15 +217,9 @@ importers:
       '@nutriva/domain':
         specifier: workspace:*
         version: link:../../packages/domain
-      '@nutriva/integrations':
-        specifier: workspace:*
-        version: link:../../packages/integrations
       '@nutriva/test-fixtures':
         specifier: workspace:*
         version: link:../../packages/test-fixtures
-      hono:
-        specifier: 'catalog:'
-        version: 5.0.8
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -349,9 +340,6 @@ importers:
       '@nutriva/config':
         specifier: workspace:*
         version: link:../../packages/config
-      '@nutriva/domain':
-        specifier: workspace:*
-        version: link:../../packages/domain
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
